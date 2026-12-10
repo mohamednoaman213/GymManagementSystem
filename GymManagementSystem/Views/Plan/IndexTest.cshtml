@@ -1,0 +1,48 @@
+﻿@{
+    string pageTitle = "Route Academy";
+    int age = 20;
+    List<int> numbers =[1,2,3,4,5,6,7];
+
+
+}
+
+<html>
+
+    <head>
+    pageTitle
+</head>
+
+   <body>
+       <h1>
+           Welcome To Route
+       </h1>
+       <h2>
+           @pageTitle
+       </h2>
+       <h3>
+           Age : @age +1
+       </h3>
+    <h3>
+        Age : @(age +1)
+    </h3>
+    @if (age > 18)
+    {
+        <h3>Adult</h3>
+    }
+    else
+    {
+        <h3>Not Adult</h3>
+    }
+
+    <ul>
+        @foreach(var x in numbers)
+        {
+            <li>@x</li>
+        }
+    </ul>
+</body>
+
+
+
+
+</html>
