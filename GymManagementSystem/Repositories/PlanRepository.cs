@@ -5,7 +5,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace GymManagementSystem.Repositories
 {
-    public class PlanRepository :IPlanRepository
+    public class PlanRepository : IPlanRepository
 
     {
 
@@ -19,6 +19,27 @@ namespace GymManagementSystem.Repositories
         {
             var Plans= await _dbContext.Plans.AsNoTracking().ToListAsync();
             return Plans;
+        }
+
+        public async Task<Plan?> GetByIdAsync(int id, CancellationToken cancellationToken = default)
+        {
+            //var plan =await _dbContext.Plans.FindAsync([id],cancellationToken); 
+            return await _dbContext.Plans.FindAsync([id], cancellationToken);
+            
+        }
+        public async Task<int> UpdatedAsync(CancellationToken cancellation)
+        {
+          
+            try {
+                return await _dbContext.SaveChangesAsync(cancellation); 
+            
+            }
+            catch (DbUpdateException ex)
+            {
+                Console.WriteLine(ex);
+                return 0;
+            }
+                
         }
     }
 }
