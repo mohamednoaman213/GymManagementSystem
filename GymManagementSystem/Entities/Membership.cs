@@ -8,5 +8,6 @@
         public Member Member { get; set; }
         public int PlanId { get; set; }
         public int MemberId { get; set; }
+        public string Status => StartDate <= DateTime.UtcNow ? "Active" : "Upcoming";
     }
 }

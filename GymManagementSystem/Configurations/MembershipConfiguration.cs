@@ -20,6 +20,8 @@ namespace GymManagementSystem.Configurations
             builder.HasOne(x => x.Plan)
              .WithMany(x => x.PlanSubscriptions)
              .OnDelete(DeleteBehavior.Restrict);
+
+            builder.Ignore(x => x.Status);
         }
     }
 }
